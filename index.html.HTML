@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>자기소개 인포그래픽 제작 계획서</title>
+    <style>
+        /* Toss Style Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; 
+            background-color: #ffffff; color: #333d4b; line-height: 1.5;
+        }
+        .main-header { 
+            font-size: 26px; font-weight: 700; padding: 40px 20px 8px; 
+            max-width: 800px; margin: 0 auto; color: #191f28;
+        }
+        .user-info {
+            max-width: 800px; margin: 0 auto; padding: 0 20px 20px;
+            font-size: 13px; color: #8b95a1; display: flex; gap: 8px;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px 100px; }
+        .navigation { margin-bottom: 30px; display: flex; align-items: center; min-height: 40px; }
+        .back-btn { 
+            display: none; cursor: pointer; color: #4e5968; font-weight: 600; 
+            background: #f2f4f6; padding: 8px 16px; border-radius: 8px; font-size: 14px;
+        }
+        .back-btn:hover { background: #e5e8eb; }
+        .path-text { margin-left: auto; color: #8b95a1; font-size: 13px; }
+        h2 { font-size: 18px; font-weight: 700; color: #4e5968; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .item { 
+            display: flex; align-items: center; padding: 18px 20px; 
+            background-color: #f9fafb; border-radius: 16px; 
+            cursor: pointer; transition: background 0.2s; user-select: none;
+        }
+        .item:hover { background-color: #f2f4f6; }
+        .icon { width: 40px; height: 40px; margin-right: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .name { font-size: 16px; font-weight: 600; color: #333d4b; }
+        .sub-text { font-size: 12px; color: #8b95a1; margin-left: auto; }
+        .view { display: none; }
+        .view.active { display: block; }
+
+        /* 자기소개 전용 스타일 */
+        .profile-item { cursor: default !important; flex-direction: column; align-items: flex-start !important; }
+        .profile-content { font-size: 14px; color: #4e5968; margin-top: 4px; white-space: pre-line; }
+
+        @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-header">자기소개 인포그래픽<br>제작 계획서</h1>
+    <div class="user-info">
+        <span>경기과학기술대학교</span><span>|</span><span>202671081_정하윤</span>
+    </div>
+
+    <div class="container">
+        <div class="navigation">
+            <div id="back-btn" class="back-btn" onclick="showMain()">뒤로가기</div>
+            <span id="path" class="path-text">홈</span>
+        </div>
+
+        <div id="main-view" class="view active">
+            <h2>진행 단계</h2>
+            <div class="grid">
+                <div class="item" ondblclick="showFolder('folder1')"><div class="icon">📄</div><div class="name">1. 자기소개서</div></div>
+                <div class="item" ondblclick="showFolder('folder2')"><div class="icon">🔍</div><div class="name">2. 레퍼런스 리서치</div></div>
+                <div class="item" ondblclick="showFolder('folder3')"><div class="icon">🎨</div><div class="name">3. 무드 리서치</div></div>
+                <div class="item" ondblclick="showFolder('folder4')"><div class="icon">📐</div><div class="name">4. 러프한 레이아웃</div></div>
+                <div class="item" ondblclick="showFolder('folder5')"><div class="icon">🛠️</div><div class="name">5. 제작</div></div>
+            </div>
+        </div>
+
+        <div id="folder-view" class="view">
+            <h2 id="folder-title">폴더 이름</h2>
+            <div id="link-grid" class="grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const allData = {
+            folder1: {
+                title: "1. 자기소개서",
+                isProfile: true, // 텍스트 배치 모드 활성화
+                content: [
+                    { label: "기본 정보", value: "이름: 정하윤\n나이: 20살 (2007.06.08)\n사는 곳: 인천 청라\nMBTI: intp" },
+                    { label: "학력", value: "인천청라초등학교 졸업\n인천청라중학교 졸업\n강남영상미디어고등학교 졸업\n경기과학기술대학교 재학중\n스튜디오 크리에이터스 운영중" },
+                    { label: "보유 스킬", value: "에프터이펙트 작업 독학 7년차\n일러스트/포토샵/블렌더/시네마포디/XD/마야 작업 가능\n" },
+                    { label: "취미", value: "취미: 타이포그래피/모션그래픽 작업하기, 음악 작곡\n좋아하는 것: 편집작업/익스페리멘탈 음악\n" }
+                ]
+            },
+            folder2: {
+                title: "2. 레퍼런스 리서치",
+                links: [
+                    { name: "이미지 레퍼런스_1", url: "https://www.playstationlifestyle.net/wp-content/uploads/sites/9/2017/11/persona-5-UI.jpg" },
+                    { name: "이미지 레퍼런스_2", url: "https://cdna.artstation.com/p/assets/images/images/008/638/736/large/ariel-li-asset.jpg?1652221190" },
+                    { name: "이미지 레퍼런스_3", url: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/564b9482256213.5e2088ef898e6.jpg" },
+                ]
+            },
+            folder3: {
+                title: "3. 무드 리서치",
+                links: [
+                    { name: "메인 컬러 팔레트", url: "https://cdn.shopify.com/s/files/1/1038/1798/files/1._Red_and_Black_Color_Palette.png?v=1685012515" },
+                    { name: "폰트 조합", url: "https://www.dafont.com/super-squad.font" },
+                    { name: "메인 이미지 레퍼런스", url: "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/564b9482256213.5e2088ef898e6.jpg" },
+                ]
+            },
+            folder4: {
+                title: "4. 러프한 레이아웃",
+                links: [
+                    { name: "레이아웃 초안", url: "https://cooperative-sapphire-hwbau2accj.edgeone.app/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7%202026-04-07%20120151.png" },
+                ]
+            },
+            folder5: {
+                title: "5. 제작 중간점검 폴더",
+                links: [
+                    { name: "제작중" },
+                ]
+            }
+        };
+
+        function showFolder(folderKey) {
+            const data = allData[folderKey];
+            const linkGrid = document.getElementById('link-grid');
+            linkGrid.innerHTML = '';
+
+            if (data.isProfile) {
+                // 자기소개 전용 텍스트 배치
+                data.content.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'item profile-item';
+                    div.innerHTML = `
+                        <div class="name">${item.label}</div>
+                        <div class="profile-content">${item.value}</div>
+                    `;
+                    linkGrid.appendChild(div);
+                });
+            } else {
+                // 기존 링크 리스트 배치
+                data.links.forEach(link => {
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.ondblclick = () => window.open(link.url, '_blank');
+                    item.innerHTML = `
+                        <div class="icon">🔗</div>
+                        <div class="name">${link.name}</div>
+                        <div class="sub-text">더블클릭</div>
+                    `;
+                    linkGrid.appendChild(item);
+                });
+            }
+
+            document.getElementById('main-view').classList.remove('active');
+            document.getElementById('folder-view').classList.add('active');
+            document.getElementById('back-btn').style.display = 'block';
+            document.getElementById('folder-title').innerText = data.title;
+            document.getElementById('path').innerText = "홈 > " + data.title;
+            window.scrollTo(0, 0);
+        }
+
+        function showMain() {
+            document.getElementById('folder-view').classList.remove('active');
+            document.getElementById('main-view').classList.add('active');
+            document.getElementById('back-btn').style.display = 'none';
+            document.getElementById('path').innerText = "홈";
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
